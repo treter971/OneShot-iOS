@@ -3,7 +3,7 @@
        La surface exacte se complète d'après les références réelles du jeu
        (lister les membres manquants avec `ilspycmd` ou les erreurs MissingMethodException). -->
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Steamworks.NET</AssemblyName>
     <RootNamespace>Steamworks</RootNamespace>
     <Nullable>enable</Nullable>

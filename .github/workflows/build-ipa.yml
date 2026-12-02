@@ -3,7 +3,6 @@ name: Build unsigned IPA
 on:
   push:
     branches: ["**"]
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -14,7 +13,13 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          global-json-file: global.json
+
+      - name: Show Xcode and .NET
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
+          dotnet --version
 
       - name: Install iOS workload
         run: dotnet workload install ios

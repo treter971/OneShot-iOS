@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- Mac Intel : Xcode 26.x max, donc workload iOS compatible Xcode 26 (voir README). -->
-    <TargetFramework>net9.0-ios</TargetFramework>
+    <!-- Mac Intel : Xcode 26.x max, donc SDK .NET 10 et workload iOS 26.x (voir README). -->
+    <TargetFramework>net10.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
