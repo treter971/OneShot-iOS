@@ -16,8 +16,9 @@
          a .NET DLL the player imported (unknown at build time). -->
     <UseInterpreter>true</UseInterpreter>
     <MtouchInterpreter>all</MtouchInterpreter>
-    <!-- Don't trim MonoGame: the game's code, unknown at build time, may use any part of it. -->
-    <MtouchLink>SdkOnly</MtouchLink>
+    <!-- No trimming at all: the game's code, unknown at build time, may use any part
+         of MonoGame or the .NET base library, so everything must ship. -->
+    <MtouchLink>None</MtouchLink>
   </PropertyGroup>
 
   <ItemGroup>

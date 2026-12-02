@@ -37,6 +37,7 @@ jobs:
         run: |
           APP=$(find src/PocketXNA.iOS/bin/Release -name "*.app" -maxdepth 4 -type d | head -1)
           echo "App: $APP"
+          test -f "$APP/Profiles/oneshot-wme.json" || { echo "Game profile missing from the app bundle"; exit 1; }
           mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           (cd out && zip -qry PocketXNA-unsigned.ipa Payload)
