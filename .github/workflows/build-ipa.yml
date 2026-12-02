@@ -40,6 +40,7 @@ jobs:
           mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           (cd out && zip -qry PocketXNA-unsigned.ipa Payload)
+          unzip -l out/PocketXNA-unsigned.ipa | sort -nr | head -25
 
       - uses: actions/upload-artifact@v4
         with:
