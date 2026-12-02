@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace PocketXNA.Core;
 
-/// <summary>Décrit comment reconnaître et lancer un jeu MonoGame/XNA importé par le joueur.</summary>
+/// <summary>Describes how to detect and launch a MonoGame/XNA game imported by the player.</summary>
 public sealed class GameProfile
 {
     public string Id { get; set; } = "";
@@ -17,5 +17,5 @@ public sealed class GameProfile
     static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
     public static GameProfile Load(Stream s) =>
-        JsonSerializer.Deserialize<GameProfile>(s, Json) ?? throw new InvalidDataException("Profil vide");
+        JsonSerializer.Deserialize<GameProfile>(s, Json) ?? throw new InvalidDataException("Empty profile");
 }

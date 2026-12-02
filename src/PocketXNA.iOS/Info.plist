@@ -10,7 +10,7 @@
     <string>UIInterfaceOrientationLandscapeLeft</string>
     <string>UIInterfaceOrientationLandscapeRight</string>
   </array>
-  <!-- Le dossier Documents de l'app apparaît dans Fichiers (et accepte AirDrop / Finder). -->
+  <!-- The app's Documents folder shows up in Files (and accepts AirDrop / Finder). -->
   <key>UIFileSharingEnabled</key><true/>
   <key>LSSupportsOpeningDocumentsInPlace</key><true/>
   <key>MinimumOSVersion</key><string>15.0</string>

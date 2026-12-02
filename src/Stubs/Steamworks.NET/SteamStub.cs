@@ -1,6 +1,6 @@
 namespace Steamworks;
 
-// Stub minimal : chaque appel réussit sans rien faire (succès Steam, cloud, overlay désactivés).
+// Minimal stub: every call succeeds and does nothing (Steam achievements, cloud and overlay disabled).
 public static class SteamAPI
 {
     public static bool Init() => true;

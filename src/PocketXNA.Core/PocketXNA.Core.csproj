@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Logique indépendante de la plateforme : testable sous Windows/macOS/Linux. -->
+  <!-- Platform-independent logic: testable on Windows/macOS/Linux. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

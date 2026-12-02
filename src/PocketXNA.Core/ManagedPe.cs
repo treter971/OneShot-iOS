@@ -1,6 +1,6 @@
 namespace PocketXNA.Core;
 
-/// <summary>Détecte si un fichier PE contient du code .NET IL (en-tête CLR présent).</summary>
+/// <summary>Detects whether a PE file contains .NET IL code (CLR header present).</summary>
 public static class ManagedPe
 {
     public static bool IsManaged(string path)

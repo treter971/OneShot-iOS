@@ -5,7 +5,7 @@ using UniformTypeIdentifiers;
 
 namespace PocketXNA.iOS;
 
-/// <summary>Liste des jeux pris en charge : Importer (dossier via Fichiers) ou Jouer.</summary>
+/// <summary>List of supported games: Import (folder from Files) or Play.</summary>
 public sealed class LibraryViewController(GameLibrary library, List<GameProfile> profiles)
     : UITableViewController(UITableViewStyle.InsetGrouped), IUIDocumentPickerDelegate
 {
@@ -14,7 +14,7 @@ public sealed class LibraryViewController(GameLibrary library, List<GameProfile>
     public override void ViewDidLoad()
     {
         base.ViewDidLoad();
-        Title = "Mes jeux";
+        Title = "My games";
         TableView.RegisterClassForCellReuse(typeof(UITableViewCell), "c");
     }
 
@@ -23,8 +23,8 @@ public sealed class LibraryViewController(GameLibrary library, List<GameProfile>
     public override nint RowsInSection(UITableView tv, nint section) => profiles.Count;
 
     public override string TitleForFooter(UITableView tv, nint section) =>
-        "Importe le dossier du jeu depuis TA copie achetée (Fichiers, AirDrop ou Finder → PocketXNA). " +
-        "Aucun fichier de jeu n'est inclus ni téléchargé par l'app.";
+        "Import the game folder from YOUR purchased copy (Files, AirDrop or Finder → PocketXNA). " +
+        "No game files are included in or downloaded by this app.";
 
     public override UITableViewCell GetCell(UITableView tv, NSIndexPath ip)
     {
@@ -32,7 +32,7 @@ public sealed class LibraryViewController(GameLibrary library, List<GameProfile>
         var cell = tv.DequeueReusableCell("c", ip);
         var cfg = UIListContentConfiguration.SubtitleCellConfiguration;
         cfg.Text = p.DisplayName;
-        cfg.SecondaryText = library.Find(p) is null ? "Non importé : toucher pour importer" : "Prêt : toucher pour jouer";
+        cfg.SecondaryText = library.Find(p) is null ? "Not imported: tap to import" : "Ready: tap to play";
         cell.ContentConfiguration = cfg;
         return cell;
     }
@@ -56,15 +56,15 @@ public sealed class LibraryViewController(GameLibrary library, List<GameProfile>
         bool scoped = url.StartAccessingSecurityScopedResource();
         try
         {
-            Title = "Import…";
-            await library.ImportAsync(_pending, url.Path!, new Progress<double>(v => Title = $"Import {v:P0}"));
-            Alert("Import terminé", $"{_pending.DisplayName} est prêt.");
+            Title = "Importing…";
+            await library.ImportAsync(_pending, url.Path!, new Progress<double>(v => Title = $"Importing {v:P0}"));
+            Alert("Import complete", $"{_pending.DisplayName} is ready.");
         }
-        catch (Exception e) { Alert("Import impossible", e.Message); }
+        catch (Exception e) { Alert("Import failed", e.Message); }
         finally
         {
             if (scoped) url.StopAccessingSecurityScopedResource();
-            Title = "Mes jeux"; TableView.ReloadData();
+            Title = "My games"; TableView.ReloadData();
         }
     }
 

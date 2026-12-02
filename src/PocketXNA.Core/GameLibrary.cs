@@ -5,8 +5,8 @@ public sealed record InstalledGame(GameProfile Profile, string RootPath, string 
 public sealed record ValidationResult(bool Ok, string? AssemblyPath, IReadOnlyList<string> Problems);
 
 /// <summary>
-/// Gère les jeux importés dans le bac à sable de l'app (Documents/Games/&lt;id&gt;).
-/// Rien n'est jamais téléchargé : la seule source est un dossier choisi par le joueur.
+/// Manages games imported into the app sandbox (Documents/Games/&lt;id&gt;).
+/// Nothing is ever downloaded: the only source is a folder the player picks.
 /// </summary>
 public sealed class GameLibrary(string documentsRoot)
 {
@@ -17,17 +17,17 @@ public sealed class GameLibrary(string documentsRoot)
         var problems = new List<string>();
         foreach (var req in profile.RequiredFiles)
             if (!File.Exists(Path.Combine(folder, req)) && !Directory.Exists(Path.Combine(folder, req)))
-                problems.Add($"Élément manquant : {req}");
+                problems.Add($"Missing item: {req}");
 
         string? asm = profile.GameAssemblyCandidates
             .Select(c => Path.Combine(folder, c))
             .FirstOrDefault(p => File.Exists(p) && ManagedPe.IsManaged(p));
         if (asm is null)
-            problems.Add("Aucune assembly .NET du jeu trouvée (le jeu est peut-être compilé en natif).");
+            problems.Add("No .NET game assembly found (the game may be compiled to native code).");
         return new ValidationResult(problems.Count == 0, asm, problems);
     }
 
-    /// <summary>Copie le dossier choisi par le joueur dans le bac à sable, puis le valide.</summary>
+    /// <summary>Copies the folder the player picked into the sandbox, then validates it.</summary>
     public async Task<InstalledGame> ImportAsync(GameProfile profile, string sourceFolder,
         IProgress<double>? progress = null, CancellationToken ct = default)
     {

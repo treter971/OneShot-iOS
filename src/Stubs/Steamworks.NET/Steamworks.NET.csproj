@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Remplace Steamworks.NET (même nom d'assembly) : Steam n'existe pas sur iOS.
-       La surface exacte se complète d'après les références réelles du jeu
-       (lister les membres manquants avec `ilspycmd` ou les erreurs MissingMethodException). -->
+  <!-- Replaces Steamworks.NET (same assembly name): Steam does not exist on iOS.
+       Extend the API surface from the game's actual references
+       (list missing members with `ilspycmd` or from MissingMethodException errors). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Steamworks.NET</AssemblyName>

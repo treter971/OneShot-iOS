@@ -1,7 +1,7 @@
 {
   "id": "oneshot-wme",
   "displayName": "OneShot: World Machine Edition",
-  "note": "Profil de détection seulement. Aucun fichier du jeu n'est fourni : chaque joueur importe sa propre copie achetée.",
+  "note": "Detection profile only. No game files are provided: each player imports their own purchased copy.",
   "requiredFiles": ["Content"],
   "gameAssemblyCandidates": ["OneShot.dll", "OneShotMG.dll", "OneShot.exe"],
   "gameTypeHint": null,

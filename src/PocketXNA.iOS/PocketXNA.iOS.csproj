@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- Mac Intel : Xcode 26.x max, donc SDK .NET 10 et workload iOS 26.x (voir README). -->
+    <!-- Intel Mac: Xcode 26.x max, so .NET 10 SDK and iOS workload 26.x (see README). -->
     <TargetFramework>net10.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
@@ -8,13 +8,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationTitle>PocketXNA</ApplicationTitle>
     <ApplicationId>com.example.pocketxna</ApplicationId>
+    <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
     <RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
 
-    <!-- Indispensable : iOS interdit le JIT. L'interpréteur permet de charger
-         au runtime une DLL .NET que le joueur a importée (non connue au build). -->
+    <!-- Required: iOS forbids JIT. The interpreter lets us load at runtime
+         a .NET DLL the player imported (unknown at build time). -->
     <UseInterpreter>true</UseInterpreter>
     <MtouchInterpreter>all</MtouchInterpreter>
-    <!-- Ne pas élaguer MonoGame : le code du jeu, inconnu au build, en utilise n'importe quelle partie. -->
+    <!-- Don't trim MonoGame: the game's code, unknown at build time, may use any part of it. -->
     <MtouchLink>SdkOnly</MtouchLink>
   </PropertyGroup>
 
@@ -25,8 +27,8 @@
     <BundleResource Include="..\..\profiles\*.json" Link="Profiles\%(Filename)%(Extension)" />
   </ItemGroup>
 
-  <!-- FMOD iOS : à télécharger soi-même sur fmod.com (compte gratuit, licence FMOD).
-       Placer libfmod_iphoneos.a et libfmodstudio_iphoneos.a dans native/fmod/. -->
+  <!-- FMOD for iOS: download it yourself from fmod.com (free account, FMOD license).
+       Put libfmod_iphoneos.a and libfmodstudio_iphoneos.a in native/fmod/. -->
   <ItemGroup Condition="Exists('..\..\native\fmod\libfmod_iphoneos.a')">
     <NativeReference Include="..\..\native\fmod\libfmod_iphoneos.a" Kind="Static" ForceLoad="true" SmartLink="false" />
     <NativeReference Include="..\..\native\fmod\libfmodstudio_iphoneos.a" Kind="Static" ForceLoad="true" SmartLink="false" />

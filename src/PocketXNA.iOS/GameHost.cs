@@ -4,7 +4,7 @@ using PocketXNA.Core;
 
 namespace PocketXNA.iOS;
 
-/// <summary>Charge l'assembly du jeu importé et lance sa classe Game avec MonoGame iOS.</summary>
+/// <summary>Loads the imported game's assembly and runs its Game class with MonoGame iOS.</summary>
 static class GameHost
 {
     static Game? _running;
@@ -13,7 +13,7 @@ static class GameHost
     {
         if (_running is not null) return;
 
-        // Le jeu lit ses fichiers en relatif : on se place dans son dossier importé.
+        // The game reads its files with relative paths: run from its imported folder.
         Environment.CurrentDirectory = game.RootPath;
         RedirectTitleContainer(game.RootPath);
 
@@ -32,9 +32,9 @@ static class GameHost
     }
 
     /// <summary>
-    /// Sur iOS, MonoGame lit le contenu dans le bundle de l'app (TitleContainer.Location).
-    /// Les fichiers du joueur sont dans Documents : on redirige cette propriété interne.
-    /// À valider sur la version de MonoGame retenue ; sinon, petit patch du fork MonoGame.
+    /// On iOS, MonoGame reads content from the app bundle (TitleContainer.Location).
+    /// The player's files are in Documents, so we redirect this internal property.
+    /// To be checked on the chosen MonoGame version; otherwise, a small patch in a MonoGame fork.
     /// </summary>
     static void RedirectTitleContainer(string root)
     {

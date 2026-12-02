@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Inspecte un dossier de jeu (ta propre copie) et dit si les binaires sont du
-.NET IL chargeable sur iOS (interpréteur Mono) ou du code natif (NativeAOT).
+"""Inspects a game folder (your own copy) and tells whether its binaries are
+.NET IL loadable on iOS (interpreter) or native code (NativeAOT).
 
-Usage : python3 -I inspect_game.py "/chemin/vers/OneShot World Machine Edition"
-N'envoie rien nulle part, ne copie rien : lecture seule.
+Usage: python3 -I inspect_game.py "/path/to/OneShot World Machine Edition"
+Read-only: sends nothing anywhere, copies nothing.
 """
 import os, struct, sys, json
 
@@ -48,15 +48,15 @@ def main(root):
     print("\n=== Verdict ===")
     game = [m for m in report["managed"] if any(r in m["refs"] for r in ("MonoGame.Framework", "Microsoft.Xna.Framework", "FNA"))]
     if game:
-        print("OK : assemblies .NET IL trouvées qui référencent XNA/MonoGame :")
+        print("OK: .NET IL assemblies found that reference XNA/MonoGame:")
         for g in game: print("  -", g["file"])
-        print("Le launcher peut les charger avec l'interpréteur .NET iOS.")
+        print("The launcher can load them with the .NET for iOS interpreter.")
     elif report["managed"]:
-        print("Des DLL .NET existent mais aucune ne référence MonoGame/XNA : envoie ce rapport pour analyse.")
+        print("Some .NET DLLs exist but none references MonoGame/XNA: share this report for analysis.")
     else:
-        print("BLOQUANT : aucun IL .NET. Le jeu semble compilé en natif (NativeAOT) : il ne peut pas être chargé tel quel sur iOS.")
+        print("BLOCKING: no .NET IL. The game seems compiled to native code (NativeAOT) and cannot be loaded as-is on iOS.")
     xnb = report["content"].get(".xnb", 0); banks = report["content"].get(".bank", 0)
-    print(f"Contenu : {xnb} fichiers .xnb, {banks} banques FMOD .bank")
+    print(f"Content: {xnb} .xnb files, {banks} FMOD .bank files")
 
 if __name__ == "__main__":
     if len(sys.argv) != 2: sys.exit(__doc__)
