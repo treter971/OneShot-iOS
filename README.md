@@ -40,7 +40,8 @@ Envoie-moi le rapport JSON (il ne contient que des noms de fichiers et tailles).
 ## Construire (Mac Intel + iPhone 15 Pro)
 1. Xcode 26.x (le dernier possible sur Mac Intel), puis `sudo xcode-select -s /Applications/Xcode.app`.
 2. .NET SDK 10 (fixé par global.json) + `dotnet workload install ios` en choisissant une version du workload faite pour Xcode 26
-   (les workloads récents exigent Xcode 27, réservé aux Mac Apple silicon).
+   (les workloads récents exigent Xcode 27, réservé aux Mac Apple silicon) :
+   `dotnet workload install ios --from-rollback-file workload-rollback.json` (iOS 26.2, Xcode 26.2).
 3. FMOD : télécharger « FMOD Engine » iOS sur fmod.com, copier `libfmod_iphoneos.a` et `libfmodstudio_iphoneos.a` dans `native/fmod/`.
 4. `dotnet build src/PocketXNA.iOS -c Release` puis installer l'IPA via SideStore (Apple ID gratuit, 7 jours) ou un compte développeur payant.
 

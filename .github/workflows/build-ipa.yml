@@ -15,14 +15,15 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Show Xcode and .NET
+      # Xcode 26.2 : même génération que le dernier Xcode possible sur un Mac Intel.
+      - name: Select Xcode 26.2
         run: |
-          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s /Applications/Xcode_26.2.app
           xcodebuild -version
           dotnet --version
 
       - name: Install iOS workload
-        run: dotnet workload install ios
+        run: dotnet workload install ios --from-rollback-file workload-rollback.json
 
       - name: Build .app (unsigned)
         run: >
