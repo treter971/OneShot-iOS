@@ -1,0 +1,9 @@
+bin/
+obj/
+native/
+*.ipa
+# Ne jamais versionner de fichiers du jeu
+Content/
+*.xnb
+*.bank
+games/

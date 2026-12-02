@@ -1,0 +1,63 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # Xcode 26.3: same generation as the last Xcode an Intel Mac can run.
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
+          dotnet --version
+
+      - name: Install iOS workload
+        run: dotnet workload install ios --from-rollback-file workload-rollback.json
+
+      - name: Build .app (unsigned)
+        run: >
+          dotnet build src/PocketXNA.iOS/PocketXNA.iOS.csproj -c Release
+          -r ios-arm64 -p:EnableCodeSigning=false -p:BuildIpa=false
+
+      - name: Package IPA
+        run: |
+          APP=$(find src/PocketXNA.iOS/bin/Release -name "*.app" -maxdepth 4 -type d | head -1)
+          echo "App: $APP"
+          test -f "$APP/Profiles/oneshot-wme.json" || { echo "Game profile missing from the app bundle"; exit 1; }
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry PocketXNA-unsigned.ipa Payload)
+          unzip -l out/PocketXNA-unsigned.ipa | sort -nr | head -25
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketXNA-unsigned-ipa
+          path: out/PocketXNA-unsigned.ipa
+
+      # Publishes the IPA as release 0.1 once the code is on main.
+      - name: Publish release 0.1
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1
+          name: PocketXNA 0.1
+          prerelease: true
+          files: out/PocketXNA-unsigned.ipa
+          body: |
+            First test build of the PocketXNA launcher (unsigned IPA, sign it with SideStore or AltStore).
+            Contains no game files: import your own copy of OneShot: World Machine Edition.
+            Built without FMOD, so the game will crash when it plays sound. See the README.

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Intel Mac: Xcode 26.x max, so .NET 10 SDK and iOS workload 26.x (see README). -->
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationTitle>PocketXNA</ApplicationTitle>
+    <ApplicationId>com.example.pocketxna</ApplicationId>
+    <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
+
+    <!-- Required: iOS forbids JIT. The interpreter lets us load at runtime
+         a .NET DLL the player imported (unknown at build time). -->
+    <UseInterpreter>true</UseInterpreter>
+    <MtouchInterpreter>all</MtouchInterpreter>
+    <!-- No trimming at all: the game's code, unknown at build time, may use any part
+         of MonoGame or the .NET base library, so everything must ship. -->
+    <MtouchLink>None</MtouchLink>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.iOS" Version="3.8.2.1105" />
+    <ProjectReference Include="..\PocketXNA.Core\PocketXNA.Core.csproj" />
+    <ProjectReference Include="..\Stubs\Steamworks.NET\Steamworks.NET.csproj" />
+    <BundleResource Include="..\..\profiles\*.json" Link="Profiles\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- FMOD for iOS: download it yourself from fmod.com (free account, FMOD license).
+       Put libfmod_iphoneos.a and libfmodstudio_iphoneos.a in native/fmod/. -->
+  <ItemGroup Condition="Exists('..\..\native\fmod\libfmod_iphoneos.a')">
+    <NativeReference Include="..\..\native\fmod\libfmod_iphoneos.a" Kind="Static" ForceLoad="true" SmartLink="false" />
+    <NativeReference Include="..\..\native\fmod\libfmodstudio_iphoneos.a" Kind="Static" ForceLoad="true" SmartLink="false" />
+  </ItemGroup>
+</Project>
