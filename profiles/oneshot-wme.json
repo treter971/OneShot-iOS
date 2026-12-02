@@ -1,0 +1,19 @@
+{
+  "id": "oneshot-wme",
+  "displayName": "OneShot: World Machine Edition",
+  "note": "Profil de détection seulement. Aucun fichier du jeu n'est fourni : chaque joueur importe sa propre copie achetée.",
+  "requiredFiles": ["Content"],
+  "gameAssemblyCandidates": ["OneShot.dll", "OneShotMG.dll", "OneShot.exe"],
+  "gameTypeHint": null,
+  "contentRoot": "Content",
+  "assemblyRedirects": {
+    "MonoGame.Framework": "MonoGame.Framework",
+    "Steamworks.NET": "Steamworks.NET"
+  },
+  "nativeLibraryMap": {
+    "fmod": "__Internal",
+    "fmodstudio": "__Internal",
+    "steam_api64": "__Internal",
+    "SDL2": "__Internal"
+  }
+}
